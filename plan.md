@@ -471,3 +471,6 @@ Release follow-up: sent/reply KPIs now require an external delivery reference an
 - [x] ~~www/apex CDN origin fetch on Hostinger~~ superseded: hosting moved to Vercel (project redomlabs, deploys from `main`; www redirects 308 to the apex). `main` was fast-forwarded to this branch with the owner's permission. SMTP_* and OUTREACH_KEY are set in Vercel's environment.
 - [x] Live check on Vercel: outreach endpoint authenticated (401 without key), test send with the inline Christmas banner delivered, and the live free-audit link auto-submitted (API 200) and created an Inquiries row.
 - [x] Round 3 outreach: 36 new analysed leads (US + UK Ltd only) sent through `/api/outreach/send` with the Christmas v3 template and the free-audit button. Each issue line comes from a mobile screenshot and measured page weight/load.
+
+## Lead file upload — December 3, 2026
+- [x] Automation Hub lead import rebuilt as `LeadImport`: JSON file upload (drag/drop, multiple files) plus paste, per-row preview with new/duplicate/invalid status and reason, UK→GB and field aliases, imports only new rows with progress and per-row results. AR/EN, RTL, compact dialog. Production build passed; desktop and mobile AR screenshots checked on a temporary preview page (not committed).
