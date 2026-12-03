@@ -4,9 +4,11 @@ import {readFile} from 'node:fs/promises';
 import path from 'node:path';
 import nodemailer from 'nodemailer';
 // Server-only outreach sender (Hostinger SMTP). Sends links unchanged, unlike the Gmail connector.
-// Requires OUTREACH_KEY, SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS in the host environment; none are committed.
+// Requires OUTREACH_KEY, SMTP_HOST, SMTP_PORT, SMTP_PASS in the host environment; none are committed.
 export const runtime='nodejs';
 const FROM_NAME='Tony from Redom Labs';
+// The sender mailbox is fixed (not secret); only the password comes from the environment.
+const SMTP_USER='support@redomlabs.com';
 const banners:Record<string,string>={xmas:'xmas-banner.png',plain:'banner.png'};
 const digest=(v:string)=>createHash('sha256').update(v).digest();
 function authorized(req:Request){const key=process.env.OUTREACH_KEY||'';const got=req.headers.get('x-outreach-key')||'';return key.length>=32&&timingSafeEqual(digest(key),digest(got));}
@@ -15,13 +17,13 @@ let last=0;
 // Configuration check without revealing secrets: username, host/port and password length only.
 export async function GET(req:Request){
  if(!authorized(req))return NextResponse.json({error:'unauthorized'},{status:401});
- const {SMTP_HOST,SMTP_PORT,SMTP_USER,SMTP_PASS}=process.env;const pass=SMTP_PASS||'';
- return NextResponse.json({host:SMTP_HOST||null,port:SMTP_PORT||null,user:SMTP_USER||null,passLength:pass.length,passHasEdgeSpace:pass!==pass.trim(),passHasQuotes:/^["'].*["']$/.test(pass)});
+ const {SMTP_HOST,SMTP_PORT,SMTP_PASS}=process.env;const pass=SMTP_PASS||'';
+ return NextResponse.json({host:SMTP_HOST||null,port:SMTP_PORT||null,user:SMTP_USER,envUser:process.env.SMTP_USER||null,passLength:pass.length,passHasEdgeSpace:pass!==pass.trim(),passHasQuotes:/^["'].*["']$/.test(pass)});
 }
 export async function POST(req:Request){
  if(!authorized(req))return NextResponse.json({error:'unauthorized'},{status:401});
- const {SMTP_HOST,SMTP_PORT,SMTP_USER,SMTP_PASS}=process.env;
- if(!SMTP_HOST||!SMTP_USER||!SMTP_PASS)return NextResponse.json({error:'smtp_not_configured'},{status:503});
+ const {SMTP_HOST,SMTP_PORT,SMTP_PASS}=process.env;
+ if(!SMTP_HOST||!SMTP_PASS)return NextResponse.json({error:'smtp_not_configured'},{status:503});
  if(Number(req.headers.get('content-length')||0)>200000)return NextResponse.json({error:'size'},{status:413});
  let b;try{b=await req.json()}catch{return NextResponse.json({error:'invalid'},{status:400})}
  const to=typeof b?.to==='string'?b.to.trim():'',subject=typeof b?.subject==='string'?b.subject.trim():'',html=typeof b?.html==='string'?b.html:'',text=typeof b?.text==='string'?b.text:'';
