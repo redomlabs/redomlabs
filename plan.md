@@ -461,3 +461,9 @@ Release follow-up: sent/reply KPIs now require an external delivery reference an
 - [x] Run the US/UK outreach. Sent 65 analysed, personalised first-touch emails on 2026-12-03 from "Tony from Redom Labs" <support@redomlabs.com> via Gmail Send-as: 50 (42 plain, 8 with the cream logo banner) plus 15 new leads on the Christmas template ($399 landing page for projects booked before December 31, plus an optional full-site rebuild with simple extras). Lead import JSON files stay out of the repo.
 - [x] Automation Hub leads list: stage filter, sector shown per lead, and a link to the lead's current website plus email under each row (AR/EN).
 - [ ] Day-3 and day-8 follow-ups; route support@ replies into Gmail (POP or forwarding).
+
+## Free-audit landing link and Work page — December 3, 2026
+- [x] `/[locale]/free-audit` (noindex): an outreach link with `b` (business), `e` (email), `s` (site) and `ref` auto-submits once per browser session to `POST /api/audit-request`, then shows a bilingual "request received" confirmation. Without a valid email it shows a compact three-field form. Requests are stored as `contact_inquiries` (project type website), so they appear in the admin Inquiries inbox. Origin check, honeypot, size limit and per-instance rate limit.
+- [x] Work page empty state: explains that client work is published only with permission, links to the three real own products (read from site_projects), shows the four-step process and a free-audit/contact CTA. No client work fabricated.
+- [x] Verified with a production build and EN/AR desktop/mobile screenshots (API mocked so no test rows were written).
+- [ ] Email delivery of the button: the Gmail connector rewrites every href into an unsigned google.com/url redirect ("Redirect Notice"), so the free-audit button cannot be sent through it. Needs a sending path that preserves links (for example Hostinger SMTP from the server with the mailbox password set only in Hostinger's environment).

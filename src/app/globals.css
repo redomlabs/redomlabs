@@ -1548,3 +1548,39 @@ button { cursor: pointer; }
 .sales-account-row,.client-card-summary{cursor:pointer}.sales-workspace-v2 .sales-account-menu>div{position:fixed;inset-inline-end:auto;bottom:auto;max-width:calc(100vw - 20px);overflow-y:auto;overscroll-behavior:contain;z-index:100}.sales-account-row:hover,.client-card-summary:hover{background:color-mix(in srgb,var(--accent) 3%,transparent)}
 
 .public-contact-people{display:grid;gap:12px;min-width:0}.public-contact-person{display:grid;gap:5px;justify-items:start;min-width:0;overflow-wrap:anywhere}.public-contact-person.has-details+.public-contact-person,.public-contact-person+.public-contact-person.has-details{border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent);padding-top:12px}.public-contact-identity{display:grid;gap:3px}.public-contact-identity strong{font-size:14px;font-weight:600}.public-contact-identity span{font-size:12px;opacity:.7}.public-contact-phone{font-size:14px}.public-contact-email{font-size:13px;overflow-wrap:anywhere}.footer-contact .public-contact-people{font-size:12px}.footer-contact .public-contact-identity strong,.footer-contact .public-contact-phone{font-size:12px}.footer-contact .public-contact-email{font-size:11px}
+
+/* Free audit request (outreach link) */
+.audit-request { display: grid; place-items: center; padding-top: 48px; padding-bottom: 72px; }
+.audit-card { width: min(560px,100%); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 28px; display: grid; gap: 12px; }
+.audit-card h1 { font-size: clamp(22px,4vw,30px); line-height: 1.25; margin: 0; }
+.audit-card p { margin: 0; }
+.audit-check { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--surface); font-weight: 700; font-size: 20px; }
+.audit-spinner { width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--accent); animation: audit-spin .8s linear infinite; }
+@keyframes audit-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .audit-spinner { animation: none; } }
+.audit-steps { margin: 4px 0; padding-inline-start: 20px; display: grid; gap: 4px; color: var(--ink); font-size: 14px; }
+.audit-note { font-size: 14px; }
+.audit-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.audit-card label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: var(--ink); }
+.audit-card input { min-height: 44px; border: 1px solid var(--line); border-radius: 8px; padding: 0 12px; font: inherit; background: var(--surface); color: var(--ink); }
+.audit-card button { justify-self: start; min-height: 44px; }
+.audit-error { color: #b42318; font-size: 14px; }
+
+/* Work page while client case studies are pending */
+.work-empty { display: grid; gap: 28px; }
+.work-empty .portfolio-empty { max-width: none; }
+.work-products { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.work-product { display: grid; gap: 6px; align-content: start; padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--muted); text-decoration: none; transition: border-color .2s, transform .2s; }
+.work-product:hover { border-color: var(--accent); transform: translateY(-2px); }
+.work-product strong { color: var(--ink); font-size: 20px; }
+.work-product .eyebrow { margin: 0; }
+.work-product-more { color: var(--accent); font-weight: 600; font-size: 13px; margin-top: 6px; }
+.work-process h2 { margin: 0 0 14px; font-size: 22px; }
+.work-process ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
+.work-process li { display: grid; gap: 6px; align-content: start; padding: 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.work-process li p { margin: 0; font-size: 14px; }
+.work-step { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); color: var(--accent); font-weight: 700; font-size: 13px; }
+.work-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 900px) { .work-products { grid-template-columns: 1fr; } .work-process ol { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 520px) { .work-process ol { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .work-product { transition: none; } .work-product:hover { transform: none; } }

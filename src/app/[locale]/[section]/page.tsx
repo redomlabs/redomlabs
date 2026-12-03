@@ -18,12 +18,13 @@ export default async function Page({params}:{params:Promise<{locale:string;secti
  if(legal.includes(section))return <div className="inner-page"><Legal section={section} ar={ar}/></div>;
  const contact=section==='contact'?await getContactSettings():null;
  const projects=section==='products'||section==='work'?await publicProjects(section==='products'?'product':'work'):[];
+ const ownProducts=section==='work'&&!projects.length?await publicProjects('product'):[];
  const title=section==='about'?t.aboutPageTitle:section==='services'?(ar?'حلول تناسب طموحك.':'Services for your next chapter.'):section==='products'?(ar?'منتجات نبنيها بأنفسنا.':'Our ideas. Our products.'):section==='work'?(ar?'أعمالنا لعملائنا.':'Work for our clients.'):t.contactTitle;
  const desc=section==='about'?t.aboutText:section==='services'?(ar?'حلول في البرمجة والتسويق والذكاء الاصطناعي وتقنية المعلومات، مصممة حول احتياجات مشروعك.':'Technology, marketing, AI, and IT — everything your digital business needs under one roof.'):section==='products'?(ar?'حلول خاصة ب REDOM LABS للتجارة والخدمات اليومية.':'REDOM LABS products for commerce and everyday services.'):section==='work'?(ar?'مساحة مخصصة للمشاريع التي ننفذها للعملاء.':'A dedicated portfolio of projects delivered for clients.'):t.contactText;
  return <div className="inner-page"><section className="page-heading section"><p className="eyebrow">{t.nav[sections.indexOf(section as typeof sections[number])+1]}</p><h1>{title}</h1><p className="intro">{desc}</p></section>
  {section==='about'&&<AboutPage ar={ar}/>}
  {section==='services'&&<ServicesPage ar={ar} locale={locale} />}
- {(section==='products'||section==='work')&&<ProjectCatalog projects={projects} ar={ar}/>}
+ {(section==='products'||section==='work')&&<ProjectCatalog projects={projects} ar={ar} kind={section==='work'?'work':'product'} ownProducts={ownProducts}/>}
  {section==='contact'&&<section className="section contact-grid"><aside><h2>{t.contactSide}</h2><dl className="contact-details"><div><dt>{ar?'العنوان':'Location'}</dt><dd>{ar?contact?.address_ar:contact?.address_en}{(ar?contact?.address_details_ar:contact?.address_details_en)&&<p className="address-details">{ar?contact?.address_details_ar:contact?.address_details_en}</p>}</dd></div>{!!contact?.contact_people.length&&<div><dt>{ar?'أرقام التواصل':'Contact numbers'}</dt><dd><ContactPeople people={contact.contact_people}/></dd></div>}{contact?.email&&<div><dt>{ar?'البريد الإلكتروني':'Email'}</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>}</dl><SocialLinks links={contact?.social_links} ar={ar}/></aside><Brief ar={ar}/></section>}</div>;
 }
 
