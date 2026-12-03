@@ -12,6 +12,12 @@ const digest=(v:string)=>createHash('sha256').update(v).digest();
 function authorized(req:Request){const key=process.env.OUTREACH_KEY||'';const got=req.headers.get('x-outreach-key')||'';return key.length>=32&&timingSafeEqual(digest(key),digest(got));}
 async function bannerFile(name:string){for(const base of [process.cwd(),path.join(process.cwd(),'.next/standalone')]){try{return await readFile(path.join(base,'public/email',name))}catch{}}return null;}
 let last=0;
+// Configuration check without revealing secrets: username, host/port and password length only.
+export async function GET(req:Request){
+ if(!authorized(req))return NextResponse.json({error:'unauthorized'},{status:401});
+ const {SMTP_HOST,SMTP_PORT,SMTP_USER,SMTP_PASS}=process.env;const pass=SMTP_PASS||'';
+ return NextResponse.json({host:SMTP_HOST||null,port:SMTP_PORT||null,user:SMTP_USER||null,passLength:pass.length,passHasEdgeSpace:pass!==pass.trim(),passHasQuotes:/^["'].*["']$/.test(pass)});
+}
 export async function POST(req:Request){
  if(!authorized(req))return NextResponse.json({error:'unauthorized'},{status:401});
  const {SMTP_HOST,SMTP_PORT,SMTP_USER,SMTP_PASS}=process.env;
