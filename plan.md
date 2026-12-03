@@ -474,3 +474,10 @@ Release follow-up: sent/reply KPIs now require an external delivery reference an
 
 ## Lead file upload — December 3, 2026
 - [x] Automation Hub lead import rebuilt as `LeadImport`: JSON file upload (drag/drop, multiple files) plus paste, per-row preview with new/duplicate/invalid status and reason, UK→GB and field aliases, imports only new rows with progress and per-row results. AR/EN, RTL, compact dialog. Production build passed; desktop and mobile AR screenshots checked on a temporary preview page (not committed).
+
+## Round 4 outreach (50+ new leads) — December 3, 2026
+- [x] Sent 51 new first-touch emails via `/api/outreach/send` (Christmas v3 template, free-audit button, `banner:xmas`), spaced >6s apart, refs x4-/x4c-/x4d-. 47 US, 4 UK (Ltd only: Iris Physio Ltd, Clayton Cleans Ltd, Kare Group Ltd, B Studios Ltd).
+- [x] Each issue line is verified: fresh mobile screenshot plus measured load time / page weight / screen count per site. No fabricated issues.
+- [x] Excluded: already-contacted/bounced/suppressed, non-Ltd UK sole traders, privacy/mismatched-brand emails, bot-walled sites (Cloudflare "verify you are human") and toll-free lead-gen dispatch networks.
+- [x] Logged to sent-log.json (now 152 total across all rounds) and leads-import-batch4.json (51 rows) for the Automation Hub. Import JSONs stay out of the repo.
+- [ ] Day-3 and day-8 follow-ups for rounds 3–4 via the SMTP endpoint.
