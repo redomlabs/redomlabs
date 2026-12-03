@@ -28,11 +28,18 @@
 ## 3. العرض
 **"Free 3-minute website leak audit"**: فيديو Loom قصير أو صورتين (screenshots) عليهم ملاحظات، ونوضح فيهم 3 حاجات بتخسره عملاء، ومن غير أي مقابل.
 بعد كده العرض المدفوع:
-- **Landing page** للإعلانات: من $900 ($900–1,500)، في 7 أيام.
-- **موقع كامل** (5–8 صفحات): من $2,500.
-- **باقة صيانة/تحسين شهري:** اختيارية.
+- **Landing page** للإعلانات: **$399**، في 7 أيام. ده الهوك اللي بيفتح الباب.
+- **موقع كامل:** مفيش سعر في الإيميلات. بيتسعّر في المكالمة حسب احتياج العميل.
 
-(الأسعار مقترحة. تقدر تغيرها.)
+## 3.1 تحليل العميل قبل أي رسالة (إلزامي)
+ممنوع نبعت لأي شركة قبل ما نحلل نشاطها. لكل شركة نسجل في `notes`:
+1. **بيبيعوا إيه، ولمين:** الخدمة الرئيسية، والمدينة، والعميل المستهدف.
+2. **إزاي العميل بيشتري:** حجز، أو مكالمة، أو طلب أونلاين، أو فورم عرض سعر.
+3. **مشكلة واحدة محددة في الموقع** بتأثر على الطريقة دي (على الموبايل، وأول 5 ثواني).
+4. **إشارة إنهم بيصرفوا على النمو:** إعلانات، أو تقييمات كتير، أو توسع، أو فرع جديد.
+5. **الهوك:** جملة واحدة بتربط المشكلة بفلوس أو عملاء بيخسرهم، والحل هو لاندنج بـ$399.
+
+لو مقدرناش نكتب النقطة 3 والنقطة 5 بشكل محدد، الشركة متتبعتلهاش رسالة.
 
 ## 4. الرسائل (بالإنجليزي، من hello@redomlabs.com، وكل رسالة شخصية)
 
@@ -43,11 +50,11 @@
 >
 > I was on {{website}} from my phone and noticed {{specific_issue — e.g. "the 'Book now' button only appears after scrolling past three sections"}}. For a {{sector}} business that usually means paid visitors leave before they book.
 >
-> I run Redom Labs, a small studio that designs and builds conversion-focused websites. If useful, I can send a free 3-minute audit with the 3 fixes I'd make first.
+> I'm Tony from Redom Labs. We build focused landing pages that turn that traffic into {{bookings/calls/orders}} — one page, built around {{their main service}}, live in 7 days for a flat $399.
 >
-> Want me to send it?
+> Happy to send a free 3-minute audit of your current page first. Want it?
 >
-> {{your_name}}
+> Tony
 > Redom Labs · redomlabs.com
 > {{POSTAL ADDRESS}}
 > Not relevant? Reply "no" and I won't email again.
@@ -59,7 +66,8 @@
 > Last note from me — if improving {{website}} isn't a priority right now, no problem at all. If it becomes one, redomlabs.com has our process and examples. All the best.
 
 قواعد:
-- ممنوع نبعت نفس النص لـ2 من غير السطر المخصص (`specific_issue`).
+- ممنوع نبعت نفس النص لـ2 من غير السطر المخصص (`specific_issue`) المبني على تحليل 3.1.
+- الإيميل بيتمضي باسم **Tony from Redom Labs**.
 - مفيش صور ولا ملفات مرفقة في أول رسالة، ولينك واحد بس.
 - ابعت 15–20 رسالة في اليوم كحد أقصى، في أيام الأسبوع، الساعة 9–11 صباحًا بتوقيت العميل.
 - اللي يقول "no" أو "unsubscribe" يتعلم `suppressed = true` فورًا، وميتبعتلوش تاني.
