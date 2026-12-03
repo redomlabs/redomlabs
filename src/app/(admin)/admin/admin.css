@@ -91,3 +91,6 @@ html[lang=en] .admin-body{font-family:Manrope,sans-serif}.admin-body *{box-sizin
 .lead-import .import-error{margin-top:10px;border-color:#e6b9b0;background:#fbefec;color:#8a2d20}
 @media (max-width:520px){.lead-import .import-actions>*{flex:1 1 auto}.lead-import .import-chip{max-width:55%}}
 @media (prefers-reduced-motion:reduce){.lead-import .import-drop{transition:none}}
+.hub-mode-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-inline-start:auto}
+.hub-mode-actions .button{min-height:40px;padding:8px 14px}
+@media (max-width:520px){.hub-mode-actions{width:100%}.hub-mode-actions>*{flex:1 1 auto}}
