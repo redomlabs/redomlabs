@@ -8,3 +8,8 @@ node_modules/
 docs/home-*.png
 
 supabase/.temp/
+
+# Rendered marketing videos (delivered separately; regenerate from source)
+marketing/**/out/
+marketing/**/public/site/
+marketing/**/node_modules/

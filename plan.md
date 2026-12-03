@@ -452,3 +452,9 @@ Automation Hub integration milestone:
 - [x] Verified GitHub source 33f6f0b4009c97edb2a52bd05714fc2b946b6028 and production dpl_C3SbwfMVisYhn271GdCpSgFLwQPY READY on www.redomlabs.com. Source tree 208a377e36a13bda88c6e71b26c3351a07124a56 matches the locally tested tree.
 
 Release follow-up: sent/reply KPIs now require an external delivery reference and timestamp; default drafts do not claim an unperformed website review. Follow-up/editorial UTC dates are visible in the lists. Browser verification remains unavailable.
+
+## Nora launch ad and outreach campaign — December 3, 2026
+- [x] Built a vertical Remotion ad (`marketing/nora-ad`, EN + AR, 32 s, 1080×1920) starring Nora from the supplied character sheet, inspired by the "website leaks" reel concept but with original copy, Redom branding, an illustrative demo store and real recordings of the Redom site. Original synthesized soundtrack plus Kenney CC0 SFX. Numbers on screen are labelled illustrative.
+- [x] Excluded `marketing/` from the Next.js TypeScript project so video sources do not affect the site build.
+- [ ] Move hosting from Vercel to Hostinger (Node.js web app from GitHub, Business/Cloud plan) and point redomlabs.com at it. Blocked: no Hostinger access from the cloud session; Remote Control folder not served to cloud sessions.
+- [ ] Create hello@redomlabs.com and run the US/UK outreach (50 verified businesses first, tracked in the Automation Hub). Blocked on: sending mailbox, a real postal address for CAN-SPAM/PECR footers, and network access for prospect research.
