@@ -1,5 +1,4 @@
 'use client';
-import Link from 'next/link';
 import {useEffect,useRef,useState} from 'react';
 type State='sending'|'done'|'form'|'error';
 export function AuditRequest({ar,business,email,site,refCode}:{ar:boolean;business:string;email:string;site:string;refCode:string}){
@@ -17,8 +16,7 @@ export function AuditRequest({ar,business,email,site,refCode}:{ar:boolean;busine
    <h1>{ar?`طلب المراجعة المجانية لـ ${name} وصلنا.`:`Your free audit for ${name} is on its way.`}</h1>
    <p>{ar?'سنراجع موقعك على الموبايل بأنفسنا ونرسل لك الملاحظات بالبريد الإلكتروني. لا التزام ولا مكالمة مطلوبة.':'We’ll review your site on a phone ourselves and email you the findings. No obligation and no call needed.'}</p>
    <ol className="audit-steps"><li>{ar?'مراجعة سرعة الصفحة وأول شاشة على الموبايل':'Speed and first screen on mobile'}</li><li>{ar?'أزرار الاتصال والحجز وطلب السعر':'Call, booking and quote buttons'}</li><li>{ar?'3 تحسينات عملية مرتبة حسب الأولوية':'3 practical fixes, in priority order'}</li></ol>
-   {mail&&<p className="audit-note">{ar?'سنرسل المراجعة إلى':'We’ll send it to'} <strong dir="ltr">{mail}</strong></p>}
-   <div className="audit-actions"><Link className="button button-secondary" href={`/${ar?'ar':'en'}/products`}>{ar?'منتجات بنيناها':'Products we built'}</Link><Link className="button button-secondary" href={`/${ar?'ar':'en'}/about`}>{ar?'من نحن':'About Redom Labs'}</Link></div></div>}
+   {mail&&<p className="audit-note">{ar?'سنرسل المراجعة إلى':'We’ll send it to'} <strong dir="ltr">{mail}</strong></p>}</div>}
   {(state==='form'||state==='error')&&<form className="audit-card" onSubmit={e=>{e.preventDefault();if(valid(mail))void send()}}><p className="eyebrow">{ar?'مراجعة مجانية':'Free website audit'}</p>
    <h1>{ar?'أين نرسل المراجعة؟':'Where should we send your audit?'}</h1>
    {state==='error'&&<p className="audit-error" role="alert">{ar?'تعذر إرسال الطلب الآن. حاول مرة أخرى أو رد على رسالتنا مباشرة.':'We couldn’t send your request just now. Try again, or simply reply to our email.'}</p>}

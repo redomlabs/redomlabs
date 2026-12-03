@@ -481,3 +481,7 @@ Release follow-up: sent/reply KPIs now require an external delivery reference an
 - [x] Excluded: already-contacted/bounced/suppressed, non-Ltd UK sole traders, privacy/mismatched-brand emails, bot-walled sites (Cloudflare "verify you are human") and toll-free lead-gen dispatch networks.
 - [x] Logged to sent-log.json (now 152 total across all rounds) and leads-import-batch4.json (51 rows) for the Automation Hub. Import JSONs stay out of the repo.
 - [ ] Day-3 and day-8 follow-ups for rounds 3–4 via the SMTP endpoint.
+
+## Free-audit UX tweaks — December 3, 2026
+- [x] Removed the two secondary buttons (Products / About) from the free-audit "Request received" confirmation card.
+- [x] Inquiries inbox now flags email free-audit requests: a green "Free audit · email" badge, a left accent border, and the campaign Ref shown in the meta line, so clicks from the outreach email button are instantly recognisable. No DB change (derived from the stored message).
